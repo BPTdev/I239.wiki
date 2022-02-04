@@ -1,1 +1,1 @@
-Welcome to the I239 wiki!
+!["Infa ICT-239"](/schemainfra.PNG)
