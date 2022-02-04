@@ -1,1 +1,1 @@
-!["Infa ICT-239"](/schemainfra.PNG)
+!["Infa ICT-239"](img/schemainfra.PNG "Infra Schema")
