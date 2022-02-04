@@ -1,5 +1,6 @@
 <!-- For images : !["Infa ICT-239"](img/schemainfra.PNG "Infra Schema")   -->
 # Documentation ICT-239
+For images : !["Infa ICT-239"](img/schemainfra.PNG "Infra Schema")
 
 ## Configuration
 ### VMWare
