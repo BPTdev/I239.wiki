@@ -59,24 +59,66 @@ We need to edit a file containing the configuration for the sudo role with this 
 ```
 nano /etc/sudoers
 ```
-Add down of the configuration file: 
+To make a user able to use sudo we need to add his username down of the configuration file: 
 ```
 your-user ALL=(ALL:ALL) ALL
 ```
 !["Infa ICT-239"](img/Installsudo.png "Infra Schema")
 
-## Create a new user account named `admin`
+
+## Create a new user account named `apacheadmin`
 To crate a new user account, we need to use the following command:
 
 ```
 /sbin/adduser username
 ```
-In our case we will create a new user named `admin` so the command will be:
+In our case we will create a new user named `apacheadmin` so the command will be:
 
 ```
-/sbin/adduser admin
+/sbin/adduser apacheadmin
+```
+For the password, we will use the password : `Pa$$w0rd`
+
+We need to add apacheadmin to the admin group with the following command:
+
+```
+/sbin/usermod -aG sudo apacheadmin
 ```
 
+Add apacheadmin to the sudo group by adding the following line to the visudo file:
 
+```
+sudo visudo
+```
+Add this line to the visudo file:
+```
+apacheadmin ALL=(ALL) NOPASSWD:ALL
+```
 
+## Add a SSH key to avoid connexion
 
+We need to generate a ssh key with the following command logged as apacheadmin:
+```
+ssh-keygen -t rsa -b 4096
+```
+Copy the Key 
+Then use this command :
+```
+ssh-copy-id apacheadmin@[IP of your VM (My Case : 192.168.112.130)]
+```
+Paste the Key and type yes
+You can paste the key in your ssh software
+
+## Remove the password for SSH login
+
+Use this command to remove the password:
+```
+nano /etc/ssh/sshd_config
+```
+In the file edit to change these values :
+```
+PasswordAuthentication --> no
+ChallengeResponseAuthentication --> no
+UsePAM --> no
+```
+After save the file
