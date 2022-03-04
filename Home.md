@@ -97,17 +97,29 @@ apacheadmin ALL=(ALL) NOPASSWD:ALL
 
 ## Add a SSH key to avoid connexion
 
-We need to generate a ssh key with the following command logged as apacheadmin:
+We need to generate a ssh key with the following software:  
+
+Puttygen generate key and move the mouse on the window  
+
+Save private key somewhere secured  
+
+Create a directory with the user apacheadmin named `.shh` in /home/apacheadmin  
+
+change right of `.shh` with the following command:
 ```
-ssh-keygen -t rsa -b 4096
+chmod 700 .ssh
 ```
-Copy the Key 
-Then use this command :
+
+In the `.shh` directory create a file named `authorized_keys` and past in it the public you've just generated
+
+change right of `authorized_keys` with the following command:
 ```
-ssh-copy-id apacheadmin@[IP of your VM (My Case : 192.168.112.130)]
+chmod 600 .ssh
 ```
-Paste the Key and type yes
-You can paste the key in your ssh software
+
+Save the file and go on putty connection/SSH/Auth and private key click on browse, select your key you've saved 
+
+Try to login with putty with apacheadmin
 
 ## Remove the password for SSH login
 
@@ -122,3 +134,61 @@ ChallengeResponseAuthentication --> no
 UsePAM --> no
 ```
 After save the file
+
+
+## Install apache2
+To download the service we need to use the following command:
+```
+apt-get install apache2
+```
+Now we can go on a web browser and put in the url the server's ip
+
+### Edit apache's configurations files
+Go to the directory where the apache configuration files are located:
+```
+cd /etc/apache2
+```
+### install lynx (debian web browser)
+Use the following command to install lynx:
+```
+apt-get install lynx
+```
+to load the webpage on the debian server, use this command:
+```
+lynx [server's ip address]
+```
+### Check logs of the web server
+Use this command to check the logs:
+```
+tail -f /var/log/apache2/access.log
+```
+
+### Control apache server
+Use this command to control the server: 
+*Stop*
+```
+/etc/init.d/apache2 stop
+```
+#### Or
+```
+apache2ctl stop
+```
+
+*Start*
+```
+/etc/init.d/apache2 start
+```
+#### Or
+```
+apache2ctl start
+```
+
+## Web server's files location
+Use this command to access the web server's files:
+```
+cd /var/www/html
+```
+To transfer files to the web server use this NOT WORKING DIRECT
+```
+scp -r C:\Users\benoit.pierrehumbert\Documents\PARATGE\login-form-v10\Login_v10 apacheadmin@192.168.112.130/var/www/html/
+```
