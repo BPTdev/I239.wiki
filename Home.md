@@ -190,8 +190,6 @@ cd /var/www/html
 ```
 To transfer files to the web server use this NOT WORKING DIRECT
 ```
-
-```
 yes yes | scp -r -i "C:\Users\benoit.pierrehumbert\VM\ICT-239\Keys\private key apacheadmin 239.ppk" C:\Users\benoit.pierrehumbert\Documents\PARATGE\login-form-v10\Login_v10 apacheadmin@192.168.112.130:/home/apacheadmin/
 ```
 after move the content of the directory to /var/www/html with the following command:
